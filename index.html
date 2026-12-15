@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日语练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#193457;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(730px,94%);margin:24px auto 72px}header{position:relative;overflow:hidden;background:#dcecef;border-radius:22px;padding:30px;isolation:isolate}svg{position:absolute;right:0;bottom:0;width:43%;z-index:-1}header b{font-size:13px;letter-spacing:2px}header b:before{content:'';display:inline-block;background:#d64632;width:12px;height:12px;border-radius:50%;margin-right:9px}h1{font-size:clamp(24px,4.5vw,36px);margin:12px 0 4px;line-height:1.35}header p{margin:0;width:59%;font-size:15px}nav,section,aside{background:white;border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 2px 6px #14234508;border:1px solid #e3e5e2}nav,.row,footer,label{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{position:sticky;top:5px;z-index:3;padding:12px 20px;font-size:14px;flex-wrap:wrap}button{cursor:pointer;color:white;background:#214e88;min-height:48px;border:none;border-radius:12px;font:inherit;font-weight:650;flex:1}button:hover{filter:brightness(.92)}nav button,.light{background:#edf2f8;color:#254c7b}nav button{min-height:36px;width:36px;margin-left:6px;border-radius:50%}.on{background:#24568b;color:white}.ok{background:#e6f6ee!important;color:#116849!important;border-color:#83bfa4!important}.bad{background:#fff0ec!important;color:#ab3826!important;border-color:#eab09e!important}section,aside{scroll-margin-top:110px}section:focus,aside:focus{outline:none}.row{font-size:14px;color:#53657b}.row strong{color:#24568b}.row span{font-size:13px;padding:2px 8px;border-radius:7px}p{margin:12px 0}.ja{font:600 22px/1.9 "Yu Gothic","Hiragino Sans",sans-serif;margin:12px 0 18px}.gap{display:inline-block;border-bottom:2px solid #4476a2;width:2.4em;margin:0 4px;vertical-align:baseline}label{cursor:pointer;min-height:50px;border:1px solid #d9e0e7;border-radius:12px;margin-top:9px;padding:9px 14px;font-size:18px;gap:14px}label b{font:600 14px system-ui;color:#637691}input{accent-color:#27568e;width:18px;height:18px;margin:0 0 0 auto;order:2}label:has(:checked){background:#ecf4ff;border-color:#356898}label:has(:focus-visible){outline:2px solid #356898}small{font-size:13px;margin-left:auto}article{border-top:1px dashed #bccbd5;margin-top:20px;padding-top:14px;font-size:15px}article p{margin:6px 0}aside{background:#193c64;color:white}aside strong{font-size:26px}aside footer{margin-top:16px}#warn{color:#ac3526;flex-basis:100%}#warn:empty,[hidden]{display:none!important}#note{text-align:center;font-size:14px;color:#566781}
+@media(max-width:560px){main{margin-top:10px}section,aside{padding:17px}header{padding:18px 16px 84px}header p{width:100%;font-size:14px}svg{width:186px}nav{padding:10px;gap:4px}nav button{width:31px;min-height:33px;margin-left:4px}.ja{font-size:19px}label{font-size:17px;padding:8px 10px;gap:9px}small{font-size:12px}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 320 164" aria-hidden="true">
+<circle cx="235" cy="52" r="37" fill="#ed7358"/>
+<path fill="#fffdf4" d="M30 54h67q-5-11-17-8-14-24-31 0-15-1-19 8M248 70h72V57q-16-14-29 2-9-4-15 4-17-3-28 7"/>
+<path fill="#6895b5" d="M0 145Q71 118 140 35h30q65 78 150 106v23H0"/>
+<path fill="#fffdf4" d="M100 79l40-44h30l40 44-29-14 2 15-23-18-14 24-4-20-23 17 5-15z"/>
+<path fill="#457c83" d="M0 127q68-46 155-6Q253 73 320 92v72H0"/>
+<path fill="#275269" d="M0 147q55-43 169-13 89-35 151-15v45H0"/>
+<path stroke="#193457" stroke-width="6" d="M43 146h277M107 146v18m82 0v-18m85 0v18"/>
+<path fill="#fff8de" d="M78 142v-17q1-13 18-13h224v30z"/>
+<path stroke="#d54d37" stroke-width="5" d="M78 134h242"/>
+<path stroke="#264464" stroke-width="9" stroke-dasharray="14 6" d="M84 123h236"/>
+<path stroke="#49647c" stroke-width="2" d="M158 112v30m90 0v-30"/>
+<path fill="#153952" d="M0 164l22-54 6 16 16-42 16 41h-8l20 39z"/>
+</svg>
+<b>日本語　 /　初级复习</b><h1 id="heading"></h1><p id="goal"></p>
+</header>
+<nav><strong id="count" aria-live="polite"></strong><div id="jump"></div><div id="warn" role="alert"></div></nav>
+<aside hidden tabindex="-1" id="result"></aside>
+<div id="quiz"></div>
+<p id="note"></p><footer id="actions"></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.title="物品借还｜初级日语自主练习";
+$('heading').textContent='物品借还';
+$('goal').textContent='根据物品归属和交接方向，区分「借りる」「貸す」和「返す」。';
+const bank=[
+['我没带铅笔，小林把他的铅笔借给了我。请用我的口吻补全句子。','私は小林さんから鉛筆を_。',['貸しました','借りました','返しました','あげました'],1,
+'“我”是借入的人。「小林さんから」表示铅笔的来源，所以用「借りました」。',
+['「貸しました」表示我借出东西，方向相反。','','「返しました」表示我把先前借的东西还回去。','「あげました」表示我把东西送给别人。']],
+['弟弟想用我的相机。我同意借他用一天。','私は弟にカメラを一日だけ_。',['借りました','もらいました','あげました','貸しました'],3,
+'相机是我的，弟弟暂时拿去用。「貸しました」从物主的角度表示借出。',
+['「借りました」会变成我向弟弟借相机。','「もらいました」表示我从弟弟那里得到了相机。','「あげました」表示送给弟弟，和只借一天不符。','']],
+['放学时，山田来取昨天借给我的伞。我把伞交回了他手里。','私は昨日借りた傘を山田さんに_。',['返しました','貸しました','借りました','もらいました'],0,
+'「昨日借りた傘」是昨天借来的伞。把它交回原主，用「返しました」。',
+['','「貸しました」表示借给别人使用。山田本来就是伞的主人。','「借りました」表示借入，那是昨天发生的事。','「もらいました」表示我收下了伞，和交回的方向相反。']],
+['美咲忘带了橡皮，想借用同桌的那一块。她会怎么开口？','美咲「その消しゴム、ちょっと_。」',['返してください','借りてください','貸してください','もらってください'],2,
+'「～てください」请对方做某事。美咲希望同桌把橡皮借给自己，所以请对方「貸してください」。',
+['「返してください」是请对方归还，橡皮本来就属于同桌。','「借りてください」是请对方去借，美咲才是想借入的人。','','「もらってください」是请对方收下或领取东西。']],
+['在滑雪场，工作人员把头盔借给了我。滑完后，我把它交还给工作人员。按顺序选择两空的答案。','係の人は私にヘルメットを_。|私はそのヘルメットを係の人に_。',['借りました ／ 返しました','貸しました ／ 返しました','貸しました ／ 借りました','返しました ／ 貸しました'],1,
+'先看两句的主语。第一句的「係の人」把头盔借出，用「貸しました」。第二句的「私」把头盔交还，用「返しました」。',
+['第一空用「借りました」会变成工作人员向我借头盔。','','第二空用「借りました」表示我借入头盔，没说归还。','第一空成了工作人员归还，第二空成了我借出，两个动作都不符合情境。']]
+];
+const letters='ABCD',types=['基础理解','基础理解','日常情境','日常情境','新场景迁移'];
+let ids,picks,done,wrong,checking;
+function move(id){const el=$(id);el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}
+function begin(list){
+ ids=list;picks={};done=checking=false;wrong=[];
+ $('result').hidden=true;$('result').innerHTML='';
+ $('quiz').innerHTML=ids.map((i,n)=>{
+ const [hint,line,opts]=bank[i];
+ return '<section id="q'+i+'" tabindex="-1" role="group" aria-labelledby="h'+i+' s'+i+'"><div class="row"><strong>第 '+(n+1)+' 题　·　'+types[i]+'</strong><span id="state'+i+'"></span></div><p id="h'+i+'">'+hint+'</p><div id="s'+i+'" class="ja" lang="ja">'+line.replaceAll('|','<br>').replaceAll('_','<span class="gap" aria-label="空格"></span>')+'</div>'+opts.map((o,k)=>'<label id="l'+i+k+'"><input type="radio" name="q'+i+'" onchange="selectAnswer('+i+','+k+')"><b>'+letters[k]+'</b><span lang="ja">'+o+'</span></label>').join('')+'</section>'
+ }).join('');
+ $('note').textContent='四选一 · 每题 1 分 · 交卷前可改选';
+ $('actions').innerHTML='<button onclick="grade()">交卷</button>';progress();window.scrollTo(0,0)
+}
+function selectAnswer(i,k){if(!done){picks[i]=k;progress()}}
+function progress(){
+ const missing=ids.filter(i=>picks[i]===undefined);
+ $('count').textContent=(done?'得分 ':ids.length<5?'重练 ':'已答 ')+(ids.length-(done?wrong:missing).length)+' / '+ids.length;
+ $('jump').innerHTML=ids.map((i,n)=>{
+ const state=done?(wrong.includes(i)?'bad':'ok'):missing.includes(i)?'':'on';
+ const status=$('state'+i);status.className=state;status.textContent=done?(state==='ok'?'答对':'答错'):state?'已答':'未答';
+ return '<button class="'+state+'" aria-label="第'+(n+1)+'题，'+status.textContent+'" onclick="move(&quot;q'+i+'&quot;)">'+(n+1)+'</button>'
+ }).join('');
+ $('warn').textContent=checking&&missing.length?'请补答第 '+missing.map(i=>ids.indexOf(i)+1).join('、')+' 题。':'';
+ return missing
+}
+function grade(){
+ if(done)return;checking=true;
+ const missing=progress();if(missing.length){move('q'+missing[0]);return}
+ done=true;wrong=ids.filter(i=>picks[i]!==bank[i][3]);progress();
+ ids.forEach(i=>{
+ const [hint,line,opts,a,why,notes]=bank[i];
+ opts.forEach((o,k)=>{
+ const l=$('l'+i+k);l.querySelector('input').disabled=true;l.style.cursor='default';
+ if(k===a||k===picks[i]){l.className=k===a?'ok':'bad';l.insertAdjacentHTML('beforeend','<small>'+(k===a?(k===picks[i]?'你选对了':'正确答案'):'你的选择')+'</small>')}
+ });
+ $('q'+i).insertAdjacentHTML('beforeend','<article><strong>你的选择 '+letters[picks[i]]+'　·　正确答案 '+letters[a]+'</strong><p>'+why+'</p>'+notes.map((s,k)=>s?'<p><b>'+letters[k]+'</b>　'+s+'</p>':'').join('')+'</article>')
+ });
+ const buttons=(wrong.length?'<button onclick="begin(wrong.slice())">只练错题</button>':'')+'<button class="light" onclick="startAll()">全部重做</button>';
+ $('result').hidden=false;$('result').innerHTML='<strong>本轮得分　'+(ids.length-wrong.length)+' / '+ids.length+'</strong><div>'+(wrong.length?'还有 '+wrong.length+' 题需要复习。点红色题号查看解析。':'全部答对！下方可以回顾每个选项的用法。')+'</div><footer>'+buttons+'</footer>';
+ $('note').textContent='借りる　借入　 /　 貸す　借出　 /　 返す　归还';
+ $('actions').innerHTML=buttons;move('result')
+}
+function startAll(){begin(bank.map((_,i)=>i))}
+startAll();
+</script>
+</html>
