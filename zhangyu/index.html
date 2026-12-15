@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韩语处所助词练习｜에 还是 에서？</title>
+<style>
+:root{color-scheme:light;--ink:#193632;--accent:#17614f;--line:#bfd1ca;--light:#eaf4ef}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:46rem;margin:auto;padding:clamp(14px,4vw,30px)}header,fieldset,.panel{background:white;border:1px solid var(--line);border-radius:16px}header,.panel{padding:clamp(16px,4vw,26px)}header p{margin:.55rem 0 0}.kicker{letter-spacing:.1em;font-weight:700;color:var(--accent);font-size:.84rem}h1{font-size:clamp(1.55rem,5vw,2.2rem);margin:.3rem 0 .6rem;line-height:1.2}h2{font-size:1.08rem;margin:.2rem 0}fieldset{margin:1.25rem 0;padding:12px;min-width:0}legend{padding:0 6px;font-weight:700}.ko{font-size:1.07rem}fieldset p{margin:.2rem 0 .65rem}label{display:flex;padding:10px;gap:10px;min-height:44px;align-items:center;border:1px solid var(--line);border-radius:9px;margin-top:7px;cursor:pointer}label:has(:checked){background:var(--light);border-color:var(--accent)}input{accent-color:var(--accent);margin:0}button{font:inherit;font-weight:700;padding:10px 14px;min-height:44px;border-radius:9px;border:1px solid var(--accent);background:white;color:var(--accent);cursor:pointer}#submit{background:var(--accent);color:white}:focus-visible{outline:3px solid #007fad;outline-offset:3px}fieldset.missing{border:2px solid #a33f18}.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:1rem 0}#count{font-weight:700}progress{width:min(100%,13rem);accent-color:var(--accent)}#notice{color:#963510;font-weight:700}.feedback{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}.feedback ul{padding-left:1.2rem;margin:.4rem 0}.feedback li{margin:.28rem 0}.correct{color:#146044}.incorrect{color:#963510}footer{text-align:center;margin:1.4rem 0 .5rem;font-size:.85rem}
+</style></head>
+<body><main><header><p class="kicker">韩语入门 · 语法自主练习</p><h1>在这里？在这里做？<br><span lang="ko">에</span> 还是 <span lang="ko">에서</span>？</h1>
+<p>学习目标：看懂谓语，区分「人或东西在哪里」和「动作在哪里发生」，选对处所助词。</p><p>每题1分。交卷前可以改选，交卷后可以查看解析和重练错题。</p></header>
+<div class="bar"><span id="count" aria-live="polite"></span><progress id="progress" aria-label="答题进度"></progress></div>
+<form id="quiz" novalidate><div id="questions"></div><p id="notice" role="alert"></p><button type="submit" id="submit">交卷</button></form>
+<section class="panel" id="result" hidden><h2 id="score" tabindex="-1"></h2><p>每道题的答案和解析都显示在题目下方。</p><div class="bar"><button id="retry" type="button">只练错题</button><button id="restart" type="button">全部重做</button></div></section>
+<footer>例句为自编教学拟例 · 不收集个人信息</footer></main>
+<script>
+const data=[
+{t:'교실___ 학생이 있어요.',h:'教室里有学生。',o:['에서','에','을','에게'],a:1,e:['标记动作发生地，本句的 있어요 表示存在。','있어요 表示存在，用 에 标记学生所在的位置。','宾格助词，不标记存在的位置。','通常接在人或动物之后表示对象，교실 是地点。']},
+{t:'카페___ 책을 읽어요.',h:'我在咖啡店看书。',o:['를','에','가','에서'],a:3,e:['标记宾语；本句的宾语已经是 책을。','这里要标记读书的场所，不是存在的位置或移动的目的地。','主格助词，不能标记读书发生的地点。','읽어요 是动作，用 에서 表示动作发生在咖啡店。']},
+{t:'냉장고___ 우유가 없어요.',h:'打开冰箱，发现里面没有牛奶。',o:['에','에서','에게','를'],a:0,e:['없어요 表示不存在，用 에 标记冰箱这个位置。','用于动作发生的地点，本句不是在冰箱里做某个动作。','通常标记人或动物这个对象；冰箱是地点。','宾格助词，不能标记牛奶不存在的位置。']},
+{t:'친구가 부엌___ 저녁을 만들어요.',h:'朋友正在厨房做晚饭。',o:['에','이','에서','에게'],a:2,e:['这里厨房是做饭的场所，不是人或物存在的位置。','主格助词；做饭的人已经用 친구가 标出。','만들어요 表示做饭这个动作，用 에서 标记动作发生的地点。','通常标记人或动物这个对象，不标记做饭的场所。']},
+{t:'우산이 기차 안___ 있어요. 저는 역___ 우산을 찾아요.',h:'雨伞在列车里。我正在车站找这把伞。',o:['에서 / 에','에 / 에서','에 / 에','에서 / 에서'],a:1,e:['两个位置用反了：第一个是存在的位置，第二个才是动作发生地。','있어요 表示存在，用 에；찾아요 表示找这个动作，用 에서。','第一个对，第二个是找伞的场所，应用 에서。','第二个对，第一个是伞所在的位置，应用 에。']}
+];
+const $=id=>document.getElementById(id), all=data.map((_,i)=>i), abc='ABCD';
+let round=[],wrong=[],graded=false,selected=new Map();
+function el(tag,text,parent){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(parent)parent.append(x);return x}
+function progress(){const n=round.filter(i=>selected.has(i)).length;$('count').textContent='已答 '+n+' / '+round.length+' 题';$('progress').max=round.length;$('progress').value=n}
+function render(ids,focus=false){
+round=[...ids];wrong=[];selected=new Map();graded=false;
+$('questions').replaceChildren();$('result').hidden=true;$('submit').hidden=false;$('notice').textContent='';
+round.forEach(i=>{const q=data[i],f=el('fieldset',undefined,$('questions'));f.id='q'+i;
+el('legend','第 '+(i+1)+' 题',f);const ko=el('p',q.t,f);ko.className='ko';ko.lang='ko';el('p',q.h,f);
+q.o.forEach((option,k)=>{const l=el('label',undefined,f),input=el('input',undefined,l);
+input.type='radio';input.name='pick-'+i;input.value=k;
+const s=el('span',abc[k]+'. '+option,l);s.lang='ko';
+input.addEventListener('change',()=>{selected.set(i,k);f.classList.remove('missing');if($('notice').textContent){const pending=round.filter(j=>!selected.has(j));$('notice').textContent=pending.length?'请先完成第 '+pending.map(j=>j+1).join('、')+' 题。':''}progress()})});
+});progress();if(focus)$('questions').querySelector('input').focus()
+}
+$('quiz').addEventListener('submit',e=>{
+e.preventDefault();if(graded)return;
+const missing=round.filter(i=>!selected.has(i));
+if(missing.length){missing.forEach(i=>$('q'+i).classList.add('missing'));$('notice').textContent='请先完成第 '+missing.map(i=>i+1).join('、')+' 题。';$('q'+missing[0]).querySelector('input').focus();return}
+graded=true;$('notice').textContent='';wrong=round.filter(i=>selected.get(i)!==data[i].a);
+round.forEach(i=>{const q=data[i],f=$('q'+i),k=selected.get(i);f.disabled=true;const d=el('div',undefined,f);d.className='feedback';
+const mark=el('p',k===q.a?'答对了':'答错了',d);mark.className=k===q.a?'correct':'incorrect';
+el('p','你的选择：'+abc[k]+'. '+q.o[k]+'　｜　正确答案：'+abc[q.a]+'. '+q.o[q.a],d);
+const u=el('ul',undefined,d);q.e.forEach((ex,n)=>el('li',abc[n]+'. '+q.o[n]+'：'+ex,u))
+});$('submit').hidden=true;$('result').hidden=false;$('retry').hidden=wrong.length===0;
+$('score').textContent='本轮得分：'+(round.length-wrong.length)+' / '+round.length;$('score').focus()
+});
+$('retry').addEventListener('click',()=>{if(wrong.length)render(wrong,true)});
+$('restart').addEventListener('click',()=>render(all,true));
+render(all)
+</script></body></html>
